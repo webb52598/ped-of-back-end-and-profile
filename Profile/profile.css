@@ -1,0 +1,248 @@
+/* --- 通用基礎樣式 --- */
+:root {
+  --bg-color: #fce4ec; /* 淡粉色背景 */
+  --card-color: #ffffff; /* 卡片白色 */
+  --border-radius: 20px;
+  --item-padding: 15px;
+  --gap: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+body {
+  background-color: #f5f5f5;
+  padding-top: 50px; /* 模擬桌面邊距 */
+}
+
+/* 模擬線框圖的淺粉色主體 */
+.main-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: var(--bg-color);
+  padding: var(--item-padding);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* 內容卡片樣式 */
+.pet-img-box,
+.tag-display,
+.activity-box,
+.content-item {
+  background-color: var(--card-color);
+  border-radius: var(--border-radius);
+  padding: var(--item-padding);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: #333;
+  min-height: 50px;
+  margin-bottom: var(--gap);
+}
+.pet-main-img {
+  width: 100%;
+  height: 100%;
+  /* object-fit: cover; */
+  /* border-radius: var(--border-radius); */
+}
+
+.status-message {
+  padding: 5px 15px;
+  background-color: var(--card-color);
+  border-radius: 15px;
+  display: inline-block;
+  margin-bottom: var(--gap);
+  font-size: 1.1em;
+}
+
+/* 評分星星樣式 */
+.rating-stars {
+  font-size: 1.5em;
+  color: #ffc107; /* 亮黃色 */
+  margin-bottom: 5px;
+}
+.star.empty {
+  color: #ddd;
+}
+.follower-count {
+  margin-bottom: var(--gap);
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* --- 貓耳造型 Text Block --- */
+.cat-ear {
+  /* 這裡使用偽元素或特殊的 border-radius 來模擬貓耳 */
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
+  border-bottom-left-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+  position: relative;
+  /* 模擬貓耳的斜邊 */
+  clip-path: polygon(
+    0% 25%,
+    5% 0%,
+    30% 0%,
+    50% 15%,
+    70% 0%,
+    95% 0%,
+    100% 25%,
+    100% 100%,
+    0% 100%
+  );
+  padding-top: 30px; /* 留出空間給貓耳效果 */
+}
+/* 簡化版的貓耳，確保跨瀏覽器的穩定性 */
+.text-row .content-item {
+  border-top-left-radius: 30px 30px;
+  border-top-right-radius: 30px 30px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+/* 圖像區塊的長寬比 */
+.pet-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* 正方形 */
+  border-radius: 30px;
+}
+.square-img {
+  aspect-ratio: 1 / 1; /* 正方形 */
+  border-radius: 20px;
+}
+
+/* --- 桌面版 (Desktop) 佈局 ( >= 1024px) --- */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr; /* Pet img 1份，右側資訊 1.5份 */
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.pet-img-box {
+  max-width: 250px;
+  width: 100%;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.profile-info {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.interaction-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.tag-display,
+.activity-box {
+  flex-grow: 1; /* 讓兩個區塊平均分配高度 */
+  min-height: 100px;
+}
+.tag-display {
+  margin-bottom: var(--gap);
+}
+.activity-box {
+  margin-bottom: 0; /* 在 grid 內移除底部間距，由 grid-gap 控制 */
+}
+
+/* 內容行：三欄 Grid */
+.content-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.image-row {
+  margin-bottom: 0;
+}
+
+/* --- 平板版 (Tablet) 佈局 --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 平板版沿用桌面版的三欄佈局和 Profile 雙欄佈局 */
+  /* 這裡可以微調間距或字體大小，但結構保持不變 */
+  .main-container {
+    padding: 30px;
+  }
+}
+
+/* --- 手機版 (Mobile) 佈局 ( <= 767px) --- */
+@media (max-width: 767px) {
+  body {
+    padding-top: 10px;
+  }
+  .main-container {
+    width: 100%;
+    padding: 10px;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  /* 個人資料區變為單欄垂直堆疊 */
+  .profile-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 10px;
+  }
+
+  .profile-info {
+    order: 1; /* 確保 Pet img 在最上面 */
+  }
+  .interaction-area {
+    order: 2; /* 標籤/活動區移到下方 */
+    margin-top: 10px; /* 與上方 Pet img 分隔 */
+  }
+
+  /* Pet img 佔滿大部分寬度，變為圓角矩形 */
+  .pet-img-box {
+    max-width: 80%;
+    height: 200px;
+    margin-bottom: 10px;
+    border-radius: 30px;
+  }
+
+  /* 內容區塊的佈局變動 */
+  .content-row {
+    gap: 10px;
+  }
+
+  /* Text Row: 變為單欄垂直堆疊 (手機版線框圖所示) */
+  .text-row {
+    grid-template-columns: 1fr;
+  }
+  .text-row .content-item {
+    margin-bottom: 10px;
+    min-height: 70px;
+    /* 移除複雜的貓耳效果，簡化為圓角 */
+    border-radius: 15px;
+    clip-path: none;
+    padding: var(--item-padding);
+  }
+
+  /* Image Row: 變為兩欄並排 (手機版線框圖所示) */
+  .image-row {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 0;
+  }
+  .image-row .content-item {
+    margin-bottom: 0;
+    min-height: 100px;
+  }
+  /* 手機版只有兩個 img，隱藏第三個 */
+  .image-row .content-item:nth-child(3) {
+    display: none;
+  }
+}

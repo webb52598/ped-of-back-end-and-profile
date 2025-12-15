@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>後台管理系統 - RWD 實作</title>
+    <link rel="stylesheet" href="../resetcss.css" />
+    <link rel="stylesheet" href="backend.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <header class="admin-header">
+        <button
+          class="menu-toggle"
+          aria-label="Toggle Menu"
+          onclick="toggleMenu()"
+        >
+          &#9776;
+        </button>
+        <h1 class="system-title">後台管理系統</h1>
+        <button class="logout-btn">登出</button>
+      </header>
+
+      <div class="main-layout">
+        <nav class="sidebar desktop-sidebar">
+          <a href="#" class="nav-item"
+            ><span class="icon-placeholder"></span>用戶列表與查詢</a
+          >
+          <a href="#" class="nav-item"
+            ><span class="icon-placeholder"></span>帳號停權/封鎖</a
+          >
+          <a href="#" class="nav-item"
+            ><span class="icon-placeholder"></span>帳號身分驗證審核</a
+          >
+          <a href="#" class="nav-item"
+            ><span class="icon-placeholder"></span>活動/內容/審核</a
+          >
+          <a href="#" class="nav-item"
+            ><span class="icon-placeholder"></span>檢舉中心/違規處理</a
+          >
+          <a href="#" class="nav-item"
+            ><span class="icon-placeholder"></span>系統公告發布</a
+          >
+        </nav>
+
+        <main class="content-area"></main>
+      </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleMenu()">
+      <nav class="sidebar-content" onclick="event.stopPropagation()">
+        <a href="#" class="nav-item"
+          ><span class="icon-placeholder"></span>用戶列表與查詢</a
+        >
+        <a href="#" class="nav-item"
+          ><span class="icon-placeholder"></span>帳號停權/封鎖</a
+        >
+        <a href="#" class="nav-item"
+          ><span class="icon-placeholder"></span>帳號身分驗證審核</a
+        >
+        <a href="#" class="nav-item"
+          ><span class="icon-placeholder"></span>活動/內容/審核</a
+        >
+        <a href="#" class="nav-item"
+          ><span class="icon-placeholder"></span>檢舉中心/違規處理</a
+        >
+        <a href="#" class="nav-item"
+          ><span class="icon-placeholder"></span>系統公告發布</a
+        >
+      </nav>
+    </div>
+
+    <script>
+      // 用於手機版切換中央彈出選單的 JavaScript
+      function toggleMenu() {
+        const overlay = document.getElementById("sidebar-overlay");
+        overlay.classList.toggle("is-open");
+      }
+    </script>
+  </body>
+</html>

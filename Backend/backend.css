@@ -1,0 +1,166 @@
+/* --- 通用基礎樣式 --- (與前版相同，省略) */
+:root {
+  --sidebar-width-desktop: 250px;
+  --sidebar-width-mobile: 200px;
+  --sidebar-bg: #f5f5f5;
+  --content-bg: #fce4ec;
+  --header-height: 60px;
+  --nav-item-bg: #ffffff;
+  --text-color: #333;
+  --mobile-menu-overlay-bg: rgba(0, 0, 0, 0.7); /* 手機版覆蓋層背景 */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body,
+.admin-container {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header 樣式... (與前版相同，省略) */
+.admin-header {
+  height: var(--header-height);
+  background-color: var(--sidebar-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #ddd;
+}
+.system-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--text-color);
+}
+.logout-btn {
+  padding: 5px 15px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.menu-toggle {
+  display: none; /* 預設在桌面/平板隱藏 */
+  background: none;
+  border: none;
+  font-size: 1.8em;
+  cursor: pointer;
+  color: var(--text-color);
+}
+/* Nav Item 樣式... (與前版相同，省略) */
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  margin: 10px 10px;
+  background-color: var(--nav-item-bg);
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: normal;
+  transition: background-color 0.2s;
+}
+.icon-placeholder {
+  width: 20px;
+  height: 20px;
+  background-color: #ccc;
+  margin-right: 10px;
+}
+
+/* --- 桌面版 (Desktop) & 平板版 (Tablet) 佈局 ( >= 768px) --- */
+/* 平板版與桌面版結構相同：側邊欄固定顯示 */
+.main-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width-desktop) 1fr;
+  height: calc(100vh - var(--header-height));
+}
+.sidebar {
+  background-color: var(--sidebar-bg);
+  padding: 20px 0;
+  overflow-y: auto;
+}
+.content-area {
+  background-color: var(--content-bg);
+  overflow-y: auto;
+}
+
+/* --- 平板版 (Tablet) 調整 ( 768px - 1023px) --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 修正: 平板版保持側邊欄固定，不使用漢堡選單 */
+  .main-layout {
+    /* 平板側邊欄可以稍微窄一點 */
+    grid-template-columns: var(--sidebar-width-mobile) 1fr;
+  }
+  .menu-toggle {
+    display: none; /* 確認隱藏 */
+  }
+}
+
+/* --- 手機版 (Mobile) 佈局 ( <= 767px) --- */
+@media (max-width: 767px) {
+  /* 啟用漢堡選單按鈕 */
+  .menu-toggle {
+    display: block;
+  }
+  .system-title {
+    /* 手機版標題置中 */
+    text-align: center;
+    flex-grow: 1;
+  }
+  .logout-btn {
+    /* 讓登出按鈕靠右 */
+    margin-left: auto;
+  }
+  .main-layout {
+    grid-template-columns: 1fr; /* 單欄佈局 */
+  }
+  .sidebar {
+    /* 修正: 手機版側邊欄預設隱藏 */
+    display: none;
+  }
+  .content-area {
+    height: calc(100vh - var(--header-height));
+  }
+
+  /* --- 漢堡選單：彈出至中央 --- */
+  /* 覆蓋層容器 */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--mobile-menu-overlay-bg); /* 半透明黑色 */
+    display: none; /* 預設隱藏 */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px); /* 模擬模糊背景 */
+  }
+
+  .sidebar-overlay.is-open {
+    display: flex; /* 點擊後顯示 */
+  }
+
+  /* 彈出選單內容 (白底) */
+  .sidebar-content {
+    width: 80%; /* 佔螢幕寬度的 80% */
+    max-width: 300px;
+    background-color: var(--card-color, white);
+    border-radius: 10px;
+    padding: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  /* 調整選單項目在彈出層中的樣式 */
+  .sidebar-content .nav-item {
+    margin: 10px 20px;
+  }
+}
